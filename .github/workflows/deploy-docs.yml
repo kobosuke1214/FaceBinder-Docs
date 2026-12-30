@@ -1,0 +1,75 @@
+name: Deploy VitePress site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Install dependencies
+        run: npm ci
+      - name: Build with VitePress
+        env:
+          # <owner>.github.io リポジトリなら '/'、それ以外は '/<repo>/' を自動で base に設定
+          VITEPRESS_BASE: ${{ github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}/', github.event.repository.name) }}
+        run: npm run docs:build
+      - name: Encrypt HTML with StatiCrypt (when DOCS_PASSWORD secret is set)
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.DOCS_PASSWORD }}
+          # ページ遷移ごとにパスワードを再入力せずに済むよう固定ソルトを使用（公開値のため秘密情報ではありません）
+          STATICRYPT_SALT: ${{ secrets.DOCS_SALT || '4661636542696e646572446f63735361' }}
+        run: |
+          if [ -z "$STATICRYPT_PASSWORD" ]; then
+            echo "DOCS_PASSWORD secret is not set; skipping encryption (public deploy)."
+            exit 0
+          fi
+          npx --yes staticrypt@3 .vitepress/dist \
+            --recursive \
+            --directory .vitepress/dist \
+            --short \
+            --remember 30 \
+            --salt "$STATICRYPT_SALT" \
+            --template-title "FaceBinder マニュアル" \
+            --template-instructions "閲覧パスワードを入力してください。" \
+            --template-placeholder "パスワード" \
+            --template-button "開く" \
+            --template-remember "このブラウザで30日間記憶する" \
+            --template-error "パスワードが違います。"
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

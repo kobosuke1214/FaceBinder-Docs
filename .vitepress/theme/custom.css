@@ -1,0 +1,31 @@
+/* 日本語ドキュメントで単語・文節の途中でのぶつ切り改行を防ぐ */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.VPHomeHero .name,
+.VPHomeHero .text,
+.VPHomeHero .tagline,
+.VPFeature .title {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.vp-doc p,
+.vp-doc li,
+.vp-doc td,
+.vp-doc th,
+.vp-doc .custom-block p,
+.VPFeature .details {
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+/* コード・URL・パス表記は文節改行の対象外にする */
+.vp-doc code,
+.vp-doc pre,
+.vp-doc a {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
