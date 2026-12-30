@@ -46,24 +46,22 @@ jobs:
             echo "DOCS_PASSWORD secret is not set; skipping encryption (public deploy)."
             exit 0
           fi
-          rm -rf .vitepress/dist-encrypted
-          (
-            cd .vitepress/dist
-            npx --yes staticrypt@3 . \
-              --recursive \
-              --directory ../dist-encrypted \
-              --short \
-              --remember 30 \
-              --salt "$STATICRYPT_SALT" \
-              --template-title "FaceBinder マニュアル" \
-              --template-instructions "閲覧パスワードを入力してください。" \
-              --template-placeholder "パスワード" \
-              --template-button "開く" \
-              --template-remember "このブラウザで30日間記憶する" \
-              --template-error "パスワードが違います。"
-          )
+          rm -rf .vitepress/dist-out
+          npx --yes staticrypt@3 .vitepress/dist \
+            --recursive \
+            --directory .vitepress/dist-out \
+            --short \
+            --remember 30 \
+            --salt "$STATICRYPT_SALT" \
+            --template-title "FaceBinder マニュアル" \
+            --template-instructions "閲覧パスワードを入力してください。" \
+            --template-placeholder "パスワード" \
+            --template-button "開く" \
+            --template-remember "このブラウザで30日間記憶する" \
+            --template-error "パスワードが違います。"
           rm -rf .vitepress/dist
-          mv .vitepress/dist-encrypted .vitepress/dist
+          mv .vitepress/dist-out/dist .vitepress/dist
+          rm -rf .vitepress/dist-out
           # 暗号化が実際に index.html へ反映されたことを検証（失敗時は未暗号化のまま公開させない）
           grep -qi "staticrypt" .vitepress/dist/index.html
       - name: Upload artifact
