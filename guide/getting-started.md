@@ -39,7 +39,8 @@ FaceBinder をプロジェクトから外す手順です。
 ### 通常の手順（Unity エディタ上で削除）
 
 1. **まばたき機能を使っていたアバターがある場合**は、削除前に「まばたき」ウィンドウの「**削除**」で外してください（作成時に変更した VRC Avatar Descriptor の Eyelids 設定も元に戻ります）。
-2. アバターに組み込んだ FaceBinder の仕組みを外したい場合は、Hierarchy 上で追加されたオブジェクト（`FaceBinder_*` や `LayerPlacement` / `MenuPlacement` が付いたオブジェクト）を無効化または削除します。
+2. アバターに組み込んだ FaceBinder の仕組みを外したい場合は、**パッケージを消す前に** Hierarchy 上で追加されたオブジェクト（`FaceBinder_*` や `LayerPlacement` / `MenuPlacement` が付いたオブジェクト）を無効化または削除します。
+   - 先にパッケージだけ削除すると、アバター上に `LayerPlacement` / `MenuPlacement` の Missing Script が残ります（残った場合は、該当オブジェクトを削除すれば解消します）。
 3. Project ウィンドウから、次の 3 フォルダを削除します。
    - `Assets/Editor/FaceBinder`
    - `Packages/com.kobosuke.layer-placement`
@@ -59,7 +60,7 @@ FaceBinder をプロジェクトから外す手順です。
    - `Assets\Editor\FaceBinder` および `Assets\Editor\FaceBinder.meta`
    - `Packages\com.kobosuke.layer-placement`（`.meta` があれば一緒に削除）
    - `Packages\com.kobosuke.menu-placement`（`.meta` があれば一緒に削除）
-4. Unity を起動し直すと、FaceBinder が外れた状態でプロジェクトが開きます。
+4. Unity を起動し直すと、FaceBinder が外れた状態でプロジェクトが開きます。アバター上に Missing Script が残っている場合は該当の `FaceBinder_*` オブジェクトを削除し、まばたき機能を使っていた場合は必要に応じて VRC Avatar Descriptor の Eyelids 設定を戻してください。
 
 ## ウィンドウの開き方
 
