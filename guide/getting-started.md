@@ -18,7 +18,8 @@ FaceBinder のインストール方法から、最初に表情サムネイルを
 1. プロジェクトのバックアップを取ります。
 2. VCC または ALCOM で、VRChat SDK・Modular Avatar・NDMF を上記のバージョン以上にします。
 3. 配布された `.unitypackage` を Unity へインポートします。
-4. Unity 上部のメニューに「FaceBinder」が出れば導入完了です。
+   - Import Auto Sorter（1.0.1 以前）を入れているプロジェクトでは、インポート画面で下の 2 つのパッケージのチェックが自動で外れます。補助画面の「共有ライブラリもインポートする」にチェックを入れてからインポートしてください。
+4. Unity 上部のメニューに `KoboFactory` → `FaceBinder` が出れば導入完了です。
 
 ### インポートされる場所
 
@@ -36,12 +37,17 @@ FaceBinder のインストール方法から、最初に表情サムネイルを
 
 FaceBinder をプロジェクトから外す手順です。
 
-### 通常の手順（Unity エディタ上で削除）
+### 一時的に機能を止めたい場合
+
+アバターに組み込んだ FaceBinder の機能だけを一時的にオフにしたい場合は、Hierarchy 上で追加されたオブジェクト（`FaceBinder_*` や `LayerPlacement` / `MenuPlacement` が付いたオブジェクト）を無効化（チェックを外す）してください。パッケージを削除しない限り、後からまた有効に戻せます。
+
+### ツールをプロジェクトから完全に削除する手順
 
 1. **まばたき機能を使っていたアバターがある場合**は、削除前に「まばたき」ウィンドウの「**削除**」で外してください（作成時に変更した VRC Avatar Descriptor の Eyelids 設定も元に戻ります）。
-2. アバターに組み込んだ FaceBinder の仕組みを外したい場合は、**パッケージを消す前に** Hierarchy 上で追加されたオブジェクト（`FaceBinder_*` や `LayerPlacement` / `MenuPlacement` が付いたオブジェクト）を無効化または削除します。
-   - 先にパッケージだけ削除すると、アバター上に `LayerPlacement` / `MenuPlacement` の Missing Script が残ります（残った場合は、該当オブジェクトを削除すれば解消します）。
-3. Project ウィンドウから、次の 3 フォルダを削除します。
+2. **表情メニューを直接再生成していた場合**は、表情メニューの「**バックアップ復元**」で元の Controller へ戻します（Merge Animator の参照が替わっていた場合は Animator 欄を元の Controller へ戻してください）。
+3. **パッケージを消す前に**、アバター配下に追加された FaceBinder のオブジェクト（`FaceBinder_ExtraMotion`・`FaceBinder_AFK`・`FaceBinder_FaceTracking`・`FaceBinder_*` や `LayerPlacement` / `MenuPlacement` が付いたオブジェクト）を **削除** します。
+   - 無効化したままパッケージだけ削除すると、アバター上に `LayerPlacement` / `MenuPlacement` の Missing Script が残ります（残った場合は該当オブジェクトを削除すれば解消します）。
+4. Project ウィンドウ（または Unity を閉じてエクスプローラー）から、次の 3 フォルダを削除します。
    - `Assets/Editor/FaceBinder`
    - `Packages/com.kobofactory.layer-placement`
    - `Packages/com.kobofactory.menu-placement`
@@ -66,23 +72,24 @@ FaceBinder をプロジェクトから外す手順です。
 
 基本の入口は **Clip Gallery** です。独立ウィンドウとして並べて使いやすい主要 4 画面のみメニューバーに配置し、その他の補助画面は Clip Gallery のタブやパネル内から開きます。
 
-### メニューバー（`FaceBinder`）から開く項目
+### メニューバー（`KoboFactory` → `FaceBinder`）から開く項目
 
 `BlendShapes`・`Expression Menus`・`Hand Signs` は Clip Gallery 内にもパネルとして展開できます。
 
 | 項目 | 役割 |
 | :--- | :--- |
-| `Clip Gallery` | メインウィンドウ。サムネイル一覧、プレビュー、編集、割り当てと、各補助画面への入口。 |
-| `BlendShapes` | 表情パラメーター（BlendShape）一覧を独立ウィンドウで開く。 |
-| `Expression Menus` | 表情メニューの作成・管理・フォルダビュー整理を独立ウィンドウで開く。 |
-| `Hand Signs` | ハンドサイン・両手コンボ・握り具合・ジェスチャー中継を独立ウィンドウで開く。 |
-| `Inspector BlendShapes` | Inspector の標準 BlendShapes 欄の置き換え（自動 / 常に使う / 使わない）を切り替える。 |
+| `FaceBinder` → `Clip Gallery` | メインウィンドウ。サムネイル一覧、プレビュー、編集、割り当てと、各補助画面への入口。 |
+| `FaceBinder` → `BlendShapes` | 表情パラメーター（BlendShape）一覧を独立ウィンドウで開く。 |
+| `FaceBinder` → `Expression Menus` | 表情メニューの作成・管理・フォルダビュー整理を独立ウィンドウで開く。 |
+| `FaceBinder` → `Hand Signs` | ハンドサイン・両手コンボ・握り具合・ジェスチャー中継を独立ウィンドウで開く。 |
+| `FaceBinder` → `Inspector BlendShapes` | Inspector の標準 BlendShapes 欄の置き換え（自動 / 常に使う / 使わない）を切り替える。 |
+| `Menu Placement` | アバター全体のメニュー階層を非破壊で整理する独立ウィンドウを開く。 |
 
 ### Clip Gallery から開く補助ウィンドウ
 
 | タブ / 場所 | 画面 | 役割 |
 | :--- | :--- | :--- |
-| **表情編集**タブ | `Clip詳細編集 ↗` | キーの詳細一覧・削除・取り出し・タイミング編集。 |
+| **表情編集**タブ | `クリップ詳細編集 ↗` | キーの詳細一覧・削除・取り出し・キーの時間調整。 |
 | | `部位・モーション・オプション ↗` | 部位ごとの分解、耳や小物のモーションクリップ作成、重ねるオプション作成。 |
 | **BlendShapes** パネル | `基本顔 ▾` → 基本顔を表情へ反映 | 変更した基本顔の値を既存の表情クリップへまとめて反映。 |
 | **割り当て**タブ | `Contact表情 ↗` | 頭なで・頬タッチなどの Contact による表情変化を設定。 |
@@ -95,8 +102,8 @@ FaceBinder をプロジェクトから外す手順です。
 ## 表示言語と設定
 
 - **表示言語**: ウィンドウ内の言語切替から、**日本語 / English / 한국어** を切り替えられます。
-- **環境設定と出力フォルダ**: `Edit` → `Preferences` → `FaceBinder`（または Clip Gallery のツールメニュー「設定…」）から、サムネイル自動撮影・サブフォルダ選択の保存・BlendShapes の子グループ基準値・アバターごとの出力フォルダなどを変更できます（詳細は [設定・出力フォルダ・技術仕様](/guide/settings)）。
-- **詳細モード**: 普段の操作をシンプルに保つため、AnimatorController やレイヤー構造を直接扱う高度な項目は「詳細モード」をオンにしたときだけ表示されます。
+- **環境設定と出力フォルダ**: `Edit` → `Preferences` → `FaceBinder`（または Clip Gallery のツールメニュー「設定」）から、サムネイル自動撮影・サブフォルダ選択の保存・付随ウィンドウの前面固定・BlendShapes の子グループ基準値・アバターごとの出力フォルダなどを変更できます（詳細は [設定・出力フォルダ・技術仕様](/guide/settings)）。
+- **詳細モード**: 普段の操作をシンプルに保つため、AnimatorController やレイヤー構造を直接扱う高度な項目は「詳細モード」をオンにしたときだけ表示されます（Clip Gallery 上部や環境設定から切り替えられます）。
 
 ---
 
@@ -106,7 +113,7 @@ FaceBinder をプロジェクトから外す手順です。
 
 1. Unity メニューから `KoboFactory` → `FaceBinder` → `Clip Gallery` を開きます。
 2. Hierarchy でアバター（またはアバター配下のオブジェクト）を選択すると、ウィンドウの「アバター」欄に自動で入ります。
-3. 「フォルダ」欄で、表情アニメーション（AnimationClip）が入っているフォルダを選びます。
+3. 「表示フォルダ」欄で、表情アニメーション（AnimationClip）が入っているフォルダを選びます。
 
 ### ステップ 2: サムネイルの自動撮影を待つ
 
@@ -129,7 +136,7 @@ FaceBinder をプロジェクトから外す手順です。
 
 FaceBinder は、うっかりアバター本体の基本顔を書き換えてしまったり、元の設定を失ったりしないように作られています。
 
-- **ほとんどすべての操作が Ctrl+Z に対応**: クリップ編集、割り当て変更、メニューやハンドサインの構成変更まで、Unity の Undo（`Ctrl+Z`）で元に戻せます。
+- **ほとんどの操作が Ctrl+Z に対応**: クリップ編集、割り当て変更、メニューやハンドサインの構成変更まで、Unity の Undo（`Ctrl+Z`）で元に戻せます。ただし、まばたき・Contact 表情を再生成した際の Controller の中身（自動バックアップから復元）と、設定インポートで生成されたファイルは Undo の対象外です。
 - **「■ 停止」でいつでも基本顔に戻る**: プレビュー中・編集中・録画中のどの状態でも、「■ 停止」を押すとアバターが元の基本顔に戻ります。
 - **自動停止**: Play モードへ入る時、VRChat SDK のビルド・アップロード開始時、スクリプトのコンパイル時、Unity を閉じる時は、プレビューや編集が自動で終了しアバターの顔が元に戻ります。
 - **作りかけの下書き保護**: ハンドサイン・表情メニュー・まばたき・Contact・FT・AFK の各画面では、適用前の編集内容が自動で一時保持されます。アバターの切り替えや Play モードの前後で意図せず消えるのを防ぎます。

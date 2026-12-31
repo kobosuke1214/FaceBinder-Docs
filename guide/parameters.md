@@ -86,10 +86,12 @@ MA Merge Animator（FX）の Layer Priority の既定値です。数が大きい
 |---|---|
 | 表情メニュー・ハンドサイン | 0 |
 | オプション（重ねる・排他）、コンボだけのハンドサイン | 1 |
+| 部位のメニュー | 2 |
 | Contact表情 | 3 |
 | AFK表情（`FaceBinder_AFK`） | 5 |
 | まばたき | 10 |
 | フェイストラッキング連携（`FaceBinder_FaceTracking`） | 200 |
+| 後から付けた追加モーション（`FaceBinder_ExtraMotion`） | 210 |
 
 - 表情メニューとハンドサインの優先度は画面で変えられます。
 - Layer Placement で既存のレイヤーと差し替えた時は、数値ではなく元のレイヤーの位置に入ります。

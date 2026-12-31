@@ -42,7 +42,7 @@ export default defineConfig({
           {
             text: '応用・仕様・診断',
             items: [
-              { text: '応用機能（詳細モード）', link: '/guide/advanced' },
+              { text: '応用機能', link: '/guide/advanced' },
               { text: '表情とモーションを分けて管理する', link: '/guide/split-motion' },
               { text: 'フェイストラッキングとの両立', link: '/guide/face-tracking' },
               { text: '設定・出力フォルダ・技術仕様', link: '/guide/settings' },
