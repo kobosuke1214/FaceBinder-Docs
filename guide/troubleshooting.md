@@ -57,8 +57,8 @@ Clip Gallery の上部にある**状態の帯の色**を確認してください
 Unity を閉じたうえで、エクスプローラーから次の 3 フォルダ（および `.meta` ファイル）を削除して Unity を再起動すると復旧できます。
 
 - `Assets\Editor\FaceBinder`
-- `Packages\com.kobosuke.layer-placement`
-- `Packages\com.kobosuke.menu-placement`
+- `Packages\com.kobofactory.layer-placement`
+- `Packages\com.kobofactory.menu-placement`
 
 ※`Assets\FaceBinder`（出力フォルダ）には作成した表情クリップやバックアップが入っているため、誤って削除しないでください。詳しい手順や、まばたき設定を戻してから外す通常の手順は [アンインストール方法](./getting-started.md#アンインストール方法) をご覧ください。
 

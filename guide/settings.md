@@ -74,7 +74,7 @@ FaceBinder は、用途に応じて「ビルド時に非破壊で適用する処
    - `FaceTrackingPlugin`: FT 両立設定がある場合、既存の表情・まばたき・基本顔レイヤーへビルド時に自動で譲り合い・一時停止を接続します。
    - `MouthResetPlugin`: 「口リセット」がオンの表情に対し、発話中だけ口 BlendShape を戻すレイヤーをビルド時に追加します。
    - `BuildPreviewStopHook`: VRChat SDK のビルド・アップロード開始時にプレビュー中であれば自動停止し、プレビュー状態の顔がアバターへ焼き込まれるのを防ぎます。
-2. **`Packages/com.kobosuke.layer-placement/`（Layer Placement）**
+2. **`Packages/com.kobofactory.layer-placement/`（Layer Placement）**
    - Modular Avatar でマージする Animator レイヤーを、既存レイヤーの直前・直後へ差し込んだり、既存レイヤーと非破壊で置き換え・削除したりします。
-3. **`Packages/com.kobosuke.menu-placement/`（Menu Placement）**
+3. **`Packages/com.kobofactory.menu-placement/`（Menu Placement）**
    - アバター全体の Expression Menu の並び順・フォルダ階層をビルド時に非破壊で再構成し、親 SubMenu パラメータ条件も自動で整合します。

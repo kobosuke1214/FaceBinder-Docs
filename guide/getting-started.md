@@ -25,8 +25,8 @@ FaceBinder のインストール方法から、最初に表情サムネイルを
 次の 3 か所にインポートされます。3 つとも必要です。
 
 - `Assets/Editor/FaceBinder/`（本体）
-- `Packages/com.kobosuke.layer-placement/`（Layer Placement。レイヤーの差し替え）
-- `Packages/com.kobosuke.menu-placement/`（Menu Placement。メニューの配置）
+- `Packages/com.kobofactory.layer-placement/`（Layer Placement。レイヤーの差し替え）
+- `Packages/com.kobofactory.menu-placement/`（Menu Placement。メニューの配置）
 
 ::: tip 更新するときの注意
 新しいバージョンへ更新する際は、古いファイルとの競合を防ぐため、プロジェクトのバックアップを取ったうえでインポートしてください。
@@ -43,8 +43,8 @@ FaceBinder をプロジェクトから外す手順です。
    - 先にパッケージだけ削除すると、アバター上に `LayerPlacement` / `MenuPlacement` の Missing Script が残ります（残った場合は、該当オブジェクトを削除すれば解消します）。
 3. Project ウィンドウから、次の 3 フォルダを削除します。
    - `Assets/Editor/FaceBinder`
-   - `Packages/com.kobosuke.layer-placement`
-   - `Packages/com.kobosuke.menu-placement`
+   - `Packages/com.kobofactory.layer-placement`
+   - `Packages/com.kobofactory.menu-placement`
 
 ::: warning `Assets/FaceBinder/` フォルダは消さないでください
 `Assets/FaceBinder/`（出力フォルダ）には、作成した表情クリップ・コントローラー・自動バックアップが保存されています。アバターが参照しているクリップが残っている場合は削除しないでください（完全に不要な場合のみ手動で削除します）。
@@ -58,8 +58,8 @@ FaceBinder をプロジェクトから外す手順です。
 2. エクスプローラーで Unity プロジェクトのフォルダを開きます。
 3. 次の 3 フォルダと、対応する `.meta` ファイルを削除します。
    - `Assets\Editor\FaceBinder` および `Assets\Editor\FaceBinder.meta`
-   - `Packages\com.kobosuke.layer-placement`（`.meta` があれば一緒に削除）
-   - `Packages\com.kobosuke.menu-placement`（`.meta` があれば一緒に削除）
+   - `Packages\com.kobofactory.layer-placement`（`.meta` があれば一緒に削除）
+   - `Packages\com.kobofactory.menu-placement`（`.meta` があれば一緒に削除）
 4. Unity を起動し直すと、FaceBinder が外れた状態でプロジェクトが開きます。アバター上に Missing Script が残っている場合は該当の `FaceBinder_*` オブジェクトを削除し、まばたき機能を使っていた場合は必要に応じて VRC Avatar Descriptor の Eyelids 設定を戻してください。
 
 ## ウィンドウの開き方
@@ -104,7 +104,7 @@ FaceBinder をプロジェクトから外す手順です。
 
 ### ステップ 1: アバターとフォルダを選ぶ
 
-1. Unity メニューから `FaceBinder` → `Clip Gallery` を開きます。
+1. Unity メニューから `KoboFactory` → `FaceBinder` → `Clip Gallery` を開きます。
 2. Hierarchy でアバター（またはアバター配下のオブジェクト）を選択すると、ウィンドウの「アバター」欄に自動で入ります。
 3. 「フォルダ」欄で、表情アニメーション（AnimationClip）が入っているフォルダを選びます。
 

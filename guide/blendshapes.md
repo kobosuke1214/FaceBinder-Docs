@@ -2,7 +2,7 @@
 
 **BlendShapes** パネルは、アバターの表情パラメーター（BlendShape）をグループ分け・絞り込みしながら操作し、表情クリップを作成・編集するための画面です。
 
-Clip Gallery 内の「BlendShapes」ボタンで開閉できるほか、メニューの `FaceBinder` → `BlendShapes` から独立したウィンドウとしても開けます。
+Clip Gallery 内の「BlendShapes」ボタンで開閉できるほか、メニューの `KoboFactory` → `FaceBinder` → `BlendShapes` から独立したウィンドウとしても開けます。
 
 ## パネルの配置とメッシュ選択
 
@@ -74,7 +74,7 @@ Unity 標準の Animation ウィンドウでタイムラインを見ながら細
 
 ## Inspector の BlendShapes 欄の置き換え
 
-メニューの `FaceBinder` → `Inspector BlendShapes` から、Inspector の SkinnedMeshRenderer にある標準の BlendShapes 欄を、FaceBinder と同じグループ分け・検索付きの一覧表示に置き換えることができます。
+メニューの `KoboFactory` → `FaceBinder` → `Inspector BlendShapes` から、Inspector の SkinnedMeshRenderer にある標準の BlendShapes 欄を、FaceBinder と同じグループ分け・検索付きの一覧表示に置き換えることができます。
 
 - **自動 / 常に使う / 使わない** の3モードから選べます。
 - クリップ編集中に Inspector を開いた場合も、編集中である旨の案内と Clip Gallery へ戻るボタンが表示されます。
