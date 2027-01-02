@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   // GitHub Actions からは VITEPRESS_BASE が自動で渡されます（リポジトリ名に応じて /<repo>/ または /）。
-  // ローカルビルド・Tailscale 公開時は '/' が使われます。
+  // ローカル表示時は '/' が使われます。
   base: process.env.VITEPRESS_BASE || '/',
 
   title: 'FaceBinder',
@@ -20,7 +20,8 @@ export default defineConfig({
         nav: [
           { text: 'はじめに', link: '/guide/getting-started' },
           { text: '機能ガイド', link: '/guide/clip-gallery' },
-          { text: 'FAQ・困ったとき', link: '/guide/troubleshooting' }
+          { text: 'FAQ・困ったとき', link: '/guide/troubleshooting' },
+          { text: '更新履歴', link: '/guide/changelog' }
         ],
         sidebar: [
           {
@@ -47,7 +48,8 @@ export default defineConfig({
               { text: 'フェイストラッキングとの両立', link: '/guide/face-tracking' },
               { text: '設定・出力フォルダ・技術仕様', link: '/guide/settings' },
               { text: 'パラメータ仕様', link: '/guide/parameters' },
-              { text: 'アバター診断・FAQ', link: '/guide/troubleshooting' }
+              { text: 'アバター診断・FAQ', link: '/guide/troubleshooting' },
+              { text: '更新履歴', link: '/guide/changelog' }
             ]
           }
         ],
